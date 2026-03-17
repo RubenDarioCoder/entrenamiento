@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="img/iconoweb.ico">
+    <link rel="icon" type="image/png" href="img/iconoweb.png">
+    <link rel="shortcut icon" href="img/iconoweb.ico">
+    <title>Entrenamiento</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-shell">
+        <!-- Header FIJADO -->
+        <header class="app-header">
+            <h1>💪 Entrenamiento</h1>
+            <div class="subtitle">Sistema de entrenamiento por fases</div>
+            
+            <!-- Navegación CONSISTENTE -->
+            <nav class="tabs">
+                <button class="tab-btn active" data-tab="exercises">Ejercicios</button>
+                <button class="tab-btn" data-tab="routines">Rutinas</button>
+                <button class="tab-btn" data-tab="training">Entrenamiento</button>
+            </nav>
+        </header>
+
+        <!-- CONTENIDO PRINCIPAL - Estructura CONSISTENTE -->
+        <main class="main-content">
+            <!-- EJERCICIOS -->
+            <section id="exercises-tab" class="tab-content active">
+                <div class="panel-card">
+                    <h2>Gestión de Ejercicios</h2>
+                    <form id="exerciseForm" class="form-grid">
+                        <input type="hidden" id="exerciseId">
+                        <label for="exerciseName">Nombre:</label>
+                        <input type="text" id="exerciseName" required>
+                        
+                        <label for="exerciseDirection">Dirección:</label>
+                        <select id="exerciseDirection">
+                            <option value="down">Fuerza ↓ primero</option>
+                            <option value="up">Fuerza ↑ primero</option>
+                        </select>
+                        
+                        <label for="exerciseSeries">Series:</label>
+                        <input type="number" id="exerciseSeries" value="3" min="1">
+                        
+                        <label for="exerciseReps">Repeticiones:</label>
+                        <input type="number" id="exerciseReps" value="5" min="1">
+                        
+                        <!-- NUEVOS INPUTS PARA FASES SEPARADAS -->
+                        <label for="exerciseFuerzaUp">Fuerza ↑ (seg):</label>
+                        <input type="number" id="exerciseFuerzaUp" value="3" min="1">
+                        
+                        <label for="exerciseMantener">Mantener (seg):</label>
+                        <input type="number" id="exerciseMantener" value="3" min="1">
+                        
+                        <label for="exerciseFuerzaDown">Fuerza ↓ (seg):</label>
+                        <input type="number" id="exerciseFuerzaDown" value="3" min="1">
+                        
+                        <label for="exerciseRelax">Relax (seg):</label>
+                        <input type="number" id="exerciseRelax" value="3" min="1">
+                        
+                        <label for="exerciseRest">Descanso serie (seg):</label>
+                        <input type="number" id="exerciseRest" value="30" min="5">
+                        
+                        <label for="exerciseRestBetween">Descanso entre ejercicios (seg):</label>
+                        <input type="number" id="exerciseRestBetween" value="45" min="0">
+                        
+                        <div class="form-actions">
+                            <button type="submit" id="saveExerciseBtn" class="btn primary">💾 Guardar Ejercicio</button>
+                            <button type="button" id="cancelEditExerciseBtn" class="btn">✖ Cancelar</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="panel-card">
+                    <h2>Buscar Ejercicios</h2>
+                    <input type="text" id="searchExercise" placeholder="🔍 Buscar ejercicio..." class="form-grid" style="max-width:400px; margin:0 auto;">
+                    <div id="exercisesList" class="list"></div>
+                </div>
+            </section>
+
+            <!-- RUTINAS -->
+            <section id="routines-tab" class="tab-content">
+                <div class="panel-card">
+                    <h2>Crear Rutina</h2>
+                    <div class="form-grid">
+                        <label for="routineName">Nombre rutina:</label>
+                        <input type="text" id="routineName" placeholder="Mi rutina personalizada">
+                        
+                        <label for="routineDesc">Descripción:</label>
+                        <input type="text" id="routineDesc" placeholder="Descripción opcional">
+                    </div>
+                    
+                    <div style="text-align:center; margin:20px 0;">
+                        <button id="saveRoutineBtn" class="btn primary">💾 Guardar Rutina</button>
+                        <button id="newRoutineBtn" class="btn">🆕 Nueva Rutina</button>
+                    </div>
+                </div>
+
+                <div class="panel-card">
+                    <h2>Ejercicios Disponibles</h2>
+                    <div class="list-controls">
+                        <input type="text" id="searchAvailableExercises" placeholder="🔍 Buscar ejercicios disponibles..." style="max-width:400px;">
+                    </div>
+                    <div id="availableExercises" class="small-list"></div>
+                </div>
+
+                <div class="panel-card">
+                    <h2>Ejercicios en Rutina</h2>
+                    <div id="routineExercises" class="small-list"></div>
+                </div>
+
+                <div class="panel-card">
+                    <h2>Mis Rutinas Guardadas</h2>
+                    <div id="routinesList" class="list"></div>
+                </div>
+            </section>
+
+            <!-- ENTRENAMIENTO -->
+            <section id="training-tab" class="tab-content">
+                <div class="panel-card">
+                    <div class="training-header">
+                        <div>
+                            <h2>Rutina Actual</h2>
+                            <div id="currentRoutineName" style="font-weight:bold; font-size:1.1rem;">—</div>
+                        </div>
+                        <div>
+                            <div>Tiempo total: <span id="routineTotalTime">00:00</span></div>
+                            <div>Ejercicios: <span id="routineExerciseCount">0</span></div>
+                        </div>
+                    </div>
+                    
+                    <button id="loadSelectedRoutineBtn" class="btn primary">📥 Cargar Rutina Actual</button>
+                </div>
+
+                <div class="panel-card training-card">
+                    <div class="training-display">
+                        <div class="phase-emoji" id="phaseEmoji">—</div>
+                        <div class="timer" id="timer">0</div>
+                        <div class="phase-text" id="phaseText">Preparado</div>
+                        <div class="phase-subtext" id="phaseSubText">Selecciona una rutina para comenzar</div>
+                        
+                        <div class="counters">
+                            <div>Ejercicio: <span id="exerciseCount">0</span></div>
+                            <div>Serie: <span id="seriesCount">0</span></div>
+                            <div>Repetición: <span id="repetitionCount">0</span></div>
+                        </div>
+                        
+                        <div class="next-info" id="nextInfo">—</div>
+                    </div>
+                    
+                    <div class="controls">
+                        <button id="startTrainingBtn" class="btn primary">▶️ Iniciar</button>
+                        <button id="pauseTrainingBtn" class="btn" disabled>⏸️ Pausar</button>
+                        <button id="stopTrainingBtn" class="btn danger" disabled>⏹️ Detener</button>
+                    </div>
+                    
+                    <div class="volume-control">
+                        <span>🔊 Volumen:</span>
+                        <input type="range" id="volumeSlider" min="0" max="100" value="70">
+                        <span id="volumeValue">70%</span>
+                    </div>
+                    
+                    <div style="margin-top:15px; font-size:0.9rem; color:#666;">
+                        Tiempo activo: <span id="activeTime">00:00</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal para edición de ejercicios en rutina -->
+    <div id="exerciseEditModal" class="modal">
+        <div class="modal-content">
+            <h3>✏️ Editar Ejercicio en Rutina</h3>
+            <form id="routineExerciseForm" class="form-grid">
+                <input id="modalExerciseId" type="hidden" />
+                <input id="modalExerciseIndex" type="hidden" />
+                
+                <label for="modalExerciseName">Nombre</label>
+                <input id="modalExerciseName" required readonly style="background:#f5f5f5;">
+                
+                <label for="modalExerciseDirection">Dirección</label>
+                <select id="modalExerciseDirection">
+                    <option value="down">Fuerza ↓ primero</option>
+                    <option value="up">Fuerza ↑ primero</option>
+                </select>
+                
+                <label for="modalExerciseSeries">Series</label>
+                <input id="modalExerciseSeries" type="number" min="1" value="3">
+                
+                <label for="modalExerciseReps">Repeticiones</label>
+                <input id="modalExerciseReps" type="number" min="1" value="5">
+                
+                <!-- NUEVOS INPUTS PARA FASES SEPARADAS EN MODAL -->
+                <label for="modalExerciseFuerzaUp">Fuerza ↑ (seg)</label>
+                <input id="modalExerciseFuerzaUp" type="number" min="1" value="3">
+                
+                <label for="modalExerciseMantener">Mantener (seg)</label>
+                <input id="modalExerciseMantener" type="number" min="1" value="3">
+                
+                <label for="modalExerciseFuerzaDown">Fuerza ↓ (seg)</label>
+                <input id="modalExerciseFuerzaDown" type="number" min="1" value="3">
+                
+                <label for="modalExerciseRelax">Relax (seg)</label>
+                <input id="modalExerciseRelax" type="number" min="1" value="3">
+                
+                <label for="modalExerciseRest">Descanso por serie (seg)</label>
+                <input id="modalExerciseRest" type="number" min="5" value="30">
+                
+                <label for="modalExerciseRestBetween">Descanso después (seg)</label>
+                <input id="modalExerciseRestBetween" type="number" min="0" value="45">
+                
+                <div class="modal-actions">
+                    <button type="button" id="modalCancelBtn" class="btn">✖ Cancelar</button>
+                    <button type="submit" class="btn primary">💾 Guardar Cambios</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
